@@ -1,0 +1,4 @@
+curl_cffi>=0.5.10
+xlrd>=2.0.1
+openpyxl>=3.1.2
+duckdb>=0.10.0

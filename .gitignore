@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local SQLite database, Parquet export, and raw XLS/XLSX archive
+*.db
+*.db-wal
+*.db-shm
+*.parquet
+*.csv.gz
+raw_files/
+
+# Office / OS temp files
+~$*.xlsx
+.DS_Store
+Thumbs.db
