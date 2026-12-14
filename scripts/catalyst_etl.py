@@ -28,14 +28,15 @@ import openpyxl
 START_YEAR = 2009          # Początek Catalyst (pierwsza sesja: 30.09.2009)
 START_MONTH = 9            # Miesiąc początkowy (9 = wrzesień)
 END_YEAR = 2026            # Rok końcowy
-END_MONTH = 10             # Miesiąc końcowy (10 = październik)
+END_MONTH = 12             # Miesiąc końcowy (12 = grudzień)
 
 # 2. Ścieżki do plików docelowych (automatycznie zakotwiczone w katalogu skryptu):
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-DB_PATH = os.path.join(SCRIPT_DIR, "catalyst.db")                 # Główny plik bazy SQLite (DataGrip)
-RAW_DIR = os.path.join(SCRIPT_DIR, "raw_files")                   # Folder z pobranymi plikami Excela
-EXPORT_PARQUET = True                                             # Czy wygenerować również plik Parquet
-PARQUET_PATH = os.path.join(SCRIPT_DIR, "catalyst.parquet")       # Ścieżka do pliku Parquet
+CATALYST_ROOT = os.path.dirname(SCRIPT_DIR)
+DB_PATH = os.path.join(CATALYST_ROOT, "data", "catalyst.db")                 # Główny plik bazy SQLite (DataGrip)
+RAW_DIR = os.path.join(CATALYST_ROOT, "raw_files")                 # Folder z pobranymi plikami Excela
+EXPORT_PARQUET = True                                                                  # Czy wygenerować również plik Parquet
+PARQUET_PATH = os.path.join(CATALYST_ROOT, "data", "catalyst.parquet")       # Ścieżka do pliku Parquet
 
 # 3. Ochrona przed banem i limitem serwera F5 BIG-IP:
 MAX_DOWNLOAD_WORKERS = 2                # 2 wątki to w 100% bezpieczna prędkość pod radar F5

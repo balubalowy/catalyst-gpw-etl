@@ -10,6 +10,7 @@ venv/
 *.db-shm
 *.parquet
 *.csv.gz
+*.xlsx
 raw_files/
 
 # Office / OS temp files
