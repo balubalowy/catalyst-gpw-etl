@@ -7,11 +7,33 @@ This repository began as an idempotent Python ETL scraping daily session bulleti
 
 ### Key findings in English
 
-1. **Does Catalyst keep shrinking?** No. After contracting from its `2014-2017` peak (`550` corporate ISINs, `225` corporate issuer codes) to a `2022-2023` trough (`297` corporate ISINs in `2022`, `101` corporate issuers in `2023`), the corporate bond segment rebounded to `396` series in `2025` (`392` in `2026`) and `115` issuers (`114` in `2026`), while annual PLN order-book turnover expanded to `1,847.5M PLN` in `2024` (`1,815.7M` in `2025`). Meanwhile, Municipal & EIB series surged to `526` in `2026` (overtaking corporate series), Treasury & BGK turnover reached `4,577.5M PLN` in `2025`, and cooperative bank bonds declined to `2` active series (`[fig_cat1](assets/figures/fig_cat1_market_size_quarterly.png)`, `[fig_cat2](assets/figures/fig_cat2_turnover_monthly_quarterly.png)`, `[fig_cat3](assets/figures/fig_cat3_corporate_stress_and_liquidity.png)`).
-2. **Real-estate developer primary spreads:** In issuer-clustered OLS on GPW PLN series (`n = 211`, `R2 = 0.589`), spreads widen with pre-debut `Net Debt (IFRS 16) / Equity` (`+1.2461 pp, p = 3.86e-05`) and compress with `Log(Total Assets)` (`-1.0552 pp, p = 4.27e-06`). In `2022-2026` (`n = 88`, `R2 = 0.679`), the leverage coefficient rises to `+1.6268 pp` (`p = 2.73e-07`) vs. `+0.9414 pp` (`p = 0.0586`) in `2015-2021` (`[fig0](assets/figures/fig0_market_cycle_2010_2026.png)`, `[fig1](assets/figures/fig1_spread_fundamentals_regimes.png)`, `[fig5](assets/figures/fig5_issuer_leverage_spread_map.png)`).
-3. **Collateral risk selection (`n = 276`):** Secured developer bonds exhibit wider spreads (`4.635` vs. `3.85 pp`, `p = 3.19e-10`), higher contractual margins (`5.00` vs. `4.00 pp`, `p = 2.39e-07`), and higher pre-debut leverage (`0.6054` vs. `0.4543`, `p = 5.75e-07`) (`[fig2](assets/figures/fig2_collateral_selection.png)`).
-4. **Post-debut liquidity decay & par rigidity:** Median 30-day active sessions jumped from `1.0` (`2015-2021`) to `15.0` (`2022-2026`, `p = 1.61e-12`), yet zero-trade incidence remains high outside `GPW RR` (`GPW ASO`: `68.8%-80.8%`, `BS ASO`: `94.6%-95.8%`) while 30-day clean prices hug par (`100.30%-100.38%`, `p = 0.215`, `OLS adjR2 <= 0.04`) (`[fig3](assets/figures/fig3_liquidity_decay_and_segments.png)`).
-5. **Covenant slack & delayed repricing:** Total-debt slack correlates negatively with contractual margins (`Spearman r = -0.5301, p = 0.0006, n = 38`), though raw balance-sheet ratios require adjustment for contractual carve-outs (`Atal`, `Cavatina Holding`, `White Stone Development`). High guarantor headroom (`+29.73 pp`) did not prevent delayed May `2025` repricing across `8` `Ghelamco Invest` series (`median 317.5 sessions post-debut`) (`[fig4](assets/figures/fig4_covenant_slack_and_distress.png)`).
+1. **Does Catalyst keep shrinking?** No. After contracting from its `2014-2017` peak (`550` corporate ISINs, `225` corporate issuer codes) to a `2022-2023` trough (`297` corporate ISINs in `2022`, `101` corporate issuers in `2023`), the corporate bond segment rebounded to `396` series in `2025` (`392` in `2026`) and `115` issuers (`114` in `2026`), while annual PLN order-book turnover expanded to `1,847.5M PLN` in `2024` (`1,815.7M` in `2025`). Meanwhile, Municipal & EIB series surged to `526` in `2026` (overtaking corporate series), Treasury & BGK turnover reached `4,577.5M PLN` in `2025`, and cooperative bank bonds declined to `2` active series.
+
+![GPW Catalyst market size quarterly](assets/figures/en/fig_cat1_market_size_quarterly.png)
+
+![GPW Catalyst secondary liquidity](assets/figures/en/fig_cat2_turnover_monthly_quarterly.png)
+
+![Corporate distress and zero-trading share](assets/figures/en/fig_cat3_corporate_stress_and_liquidity.png)
+
+2. **Real-estate developer primary spreads:** In issuer-clustered OLS on GPW PLN series (`n = 211`, `R2 = 0.589`), spreads widen with pre-debut `Net Debt (IFRS 16) / Equity` (`+1.2461 pp, p = 3.86e-05`) and compress with `Log(Total Assets)` (`-1.0552 pp, p = 4.27e-06`). In `2022-2026` (`n = 88`, `R2 = 0.679`), the leverage coefficient rises to `+1.6268 pp` (`p = 2.73e-07`) vs. `+0.9414 pp` (`p = 0.0586`) in `2015-2021`. Across `24` developers with both measures, issuer medians correlate positively (`r = +0.50, p = 0.013`).
+
+![Developer bond cycle 2010-2026](assets/figures/en/fig0_market_cycle_2010_2026.png)
+
+![Primary spread OLS across regimes](assets/figures/en/fig1_spread_fundamentals_regimes.png)
+
+![Risk-pricing landscape across 24 developers](assets/figures/en/fig5_issuer_leverage_spread_map.png)
+
+3. **Collateral risk selection (`n = 276`):** Secured developer bonds exhibit wider spreads (`4.635` vs. `3.85 pp`, `p = 3.19e-10`), higher contractual margins (`5.00` vs. `4.00 pp`, `p = 2.39e-07`), and higher pre-debut leverage (`0.6054` vs. `0.4543`, `p = 5.75e-07`).
+
+![Collateral risk selection](assets/figures/en/fig2_collateral_selection.png)
+
+4. **Post-debut liquidity decay & par rigidity:** Median 30-day active sessions jumped from `1.0` (`2015-2021`) to `15.0` (`2022-2026`, `p = 1.61e-12`), yet zero-trade incidence remains high outside `GPW RR` (`GPW ASO`: `68.8%-80.8%`, `BS ASO`: `94.6%-95.8%`) while 30-day clean prices hug par (`100.30%-100.38%`, `p = 0.215`, `OLS adjR2 <= 0.04`).
+
+![Post-debut zero-trade share and venue segmentation](assets/figures/en/fig3_liquidity_decay_and_segments.png)
+
+5. **Covenant slack & delayed repricing:** Total-debt slack correlates negatively with contractual margins (`Spearman r = -0.5301, p = 0.0006, n = 38`), though raw balance-sheet ratios require adjustment for contractual carve-outs (`Atal`, `Cavatina Holding`, `White Stone Development`). High guarantor headroom (`+29.73 pp`) did not prevent delayed May `2025` repricing across `8` `Ghelamco Invest` series (`median 317.5 sessions post-debut`).
+
+![Covenant slack and delayed repricing](assets/figures/en/fig4_covenant_slack_and_distress.png)
 
 ### Quick start (English)
 
@@ -38,15 +60,18 @@ Projekt powstał jako w pełni zautomatyzowany, idempotentny skrypt ETL pobieraj
 catalyst-gpw-etl/
 ├── assets/
 │   └── figures/
-│       ├── fig_cat1_market_size_quarterly.png        # Wielkość całego rynku Catalyst kwartalnie (2010-2026)
-│       ├── fig_cat2_turnover_monthly_quarterly.png   # Obroty sesyjne (3M) i pakietowe na Catalyst (2010-2026)
-│       ├── fig_cat3_corporate_stress_and_liquidity.png # Dyskonto <80%/<50% i sesje bez handlu (2011-2026)
-│       ├── fig0_market_cycle_2010_2026.png           # 17-letni cykl debiutów deweloperskich i WIBOR 3M
-│       ├── fig1_spread_fundamentals_regimes.png      # Regresje spreadu pierwotnego vs dźwignia
-│       ├── fig2_collateral_selection.png             # Selekcja ryzyka przez zabezpieczenia (raincloud)
-│       ├── fig3_liquidity_decay_and_segments.png     # Udział sesji bez obrotu i segmentacja rynku
-│       ├── fig4_covenant_slack_and_distress.png      # Bufor kowenantowy vs marża i przypadek Ghelamco
-│       └── fig5_issuer_leverage_spread_map.png       # Mapa 24 deweloperów (dźwignia vs spread)
+│       ├── pl/                                       # 9 wykresów w języku polskim (300 DPI)
+│       │   ├── fig_cat1_market_size_quarterly.png
+│       │   ├── fig_cat2_turnover_monthly_quarterly.png
+│       │   ├── fig_cat3_corporate_stress_and_liquidity.png
+│       │   ├── fig0_market_cycle_2010_2026.png
+│       │   ├── fig1_spread_fundamentals_regimes.png
+│       │   ├── fig2_collateral_selection.png
+│       │   ├── fig3_liquidity_decay_and_segments.png
+│       │   ├── fig4_covenant_slack_and_distress.png
+│       │   └── fig5_issuer_leverage_spread_map.png
+│       └── en/                                       # 9 wykresów w języku angielskim (300 DPI)
+│           └── *.png
 ├── data/
 │   ├── analysis_summary.json                         # Przeliczone tabele testów i regresji OLS
 │   ├── developer_covenants_programs.csv              # 34 programy emisji dla 23 emitentów
@@ -87,15 +112,15 @@ catalyst-gpw-etl/
 | **Listy zastawne (hip. + publ.)** | `61` (`2018-2019`; `57` w `2018 Q4`) | `43` (`2023`) | `46` / `44` (`37` w `2026 Q4`) | `7,6 mln` -> `7,0 mln` / `13,9 mln` (`137,9 mln` w `2026`) |
 | **Obligacje spółdzielcze** | `41` (`2015`; `41` w `2015 Q3`) | `2` (`2025-2026`) | `2` / `2` (`2` w `2026 Q4`) | `10,6 mln` -> `0,5 mln` / `0,0 mln` |
 
-![Wielkość rynku Catalyst kwartalnie 2010-2026](assets/figures/fig_cat1_market_size_quarterly.png)
+![Wielkość rynku Catalyst kwartalnie 2010-2026](assets/figures/pl/fig_cat1_market_size_quarterly.png)
 
-![Płynność sesyjna i pakietowa Catalyst 2010-2026](assets/figures/fig_cat2_turnover_monthly_quarterly.png)
+![Płynność sesyjna i pakietowa Catalyst 2010-2026](assets/figures/pl/fig_cat2_turnover_monthly_quarterly.png)
 
 ### Empiryczny indeks stresu cenowego i niepłynności (`2011 Q1 - 2026 Q4`)
 
 Dzienne biuletyny GPW Catalyst nie zawierają kwoty całej emisji (w mld zł) ani formalnego rejestru przypadków niewykupienia papierów, lecz pozwalają dokładnie mierzyć w czasie **dyskonto cenowe i brak handlu na rynku wtórnym**. Po fali dyskont z lat `2015` (`9,9%` w `2016 Q1`) oraz `2018-2020` (szczyt w `2020 Q2`: `12,1%` korporacyjnych ISIN-ów notowanych poniżej `80%` nominału), w `2024 Q4` odsetek serii w głębokim dyskoncie spadł do `0,0%`, by w `2025-2026` wzrosnąć punktowo do `2,2%` (`2026 Q4`). Równocześnie udział sesji bez żadnej transakcji na obligacjach korporacyjnych obniżył się z `87,1%` w `2011` r. do minimum `62,6%` w `2023 Q4` (`69,3%` w `2026 Q4`).
 
-![Stres cenowy i niepłynność obligacji korporacyjnych 2011-2026](assets/figures/fig_cat3_corporate_stress_and_liquidity.png)
+![Stres cenowy i niepłynność obligacji korporacyjnych 2011-2026](assets/figures/pl/fig_cat3_corporate_stress_and_liquidity.png)
 
 ---
 
@@ -114,7 +139,7 @@ Baza deweloperów obejmuje `439` serii obligacji (`417` w `PLN`, `22` w `EUR`) w
 | `GPW ASO` (alternatywny) | `266` | `60,6%` | - | `2,0` | `27,73` |
 | `BS ASO` (BondSpot ASO) | `107` | `24,4%` | - | `0,0` | `0,00` |
 
-![Cykl emisji i marże deweloperów 2010-2026](assets/figures/fig0_market_cycle_2010_2026.png)
+![Cykl emisji i marże deweloperów 2010-2026](assets/figures/pl/fig0_market_cycle_2010_2026.png)
 
 ### 2. Determinanty marży pierwotnej w regresjach OLS (błędy klastrowane na emitencie)
 
@@ -129,11 +154,11 @@ W regresjach `OLS` dla serii GPW w `PLN` (`max VIF <= 3,20`) większa skala akty
 | `Realny HPI r/r (%)` | `-0,0359 (p = 0,0050)` | `+0,2085 (p = 1,23e-08)` | `-0,0004 (p = 0,975)` | - |
 | `Reżim wysokich stóp (2022-2026)` | `+0,4914 (p = 0,0007)` | - | - | `+0,4073 (p = 0,0266)` |
 
-![Spread pierwotny vs dźwignia w dwóch reżimach stóp](assets/figures/fig1_spread_fundamentals_regimes.png)
+![Spread pierwotny vs dźwignia w dwóch reżimach stóp](assets/figures/pl/fig1_spread_fundamentals_regimes.png)
 
 W przekroju `24` emitentów posiadających jednocześnie wyliczone `ND/KW` oraz szacowany spread pierwotny (`15` spółek GPW i `9` niegiełdowych/wycofanych) zachodzi dodatnia korelacja (`r = +0,50, p = 0,013`): najwięksi deweloperzy mieszkaniowi z niskim lewarem (`Dom Development`, `Atal`, `Archicom`) emitują poniżej `3,1 p.p.`, podczas gdy spółki o wyższym lewarowaniu lub pozagiełdowe skupiają się w przedziale `4,3-6,0 p.p.`.
 
-![Mapa ryzyka i wyceny 24 deweloperów](assets/figures/fig5_issuer_leverage_spread_map.png)
+![Mapa ryzyka i wyceny 24 deweloperów](assets/figures/pl/fig5_issuer_leverage_spread_map.png)
 
 ### 3. Selekcja ryzyka przez zabezpieczenia
 
@@ -147,7 +172,7 @@ W próbie `276` serii z potwierdzonym statusem zabezpieczenia obligacje zabezpie
 | `Aktywne dni obrotu (30d)` | `3,0` (`184`) | `10,0` (`92`) | `0,0031` | `+0,1850 (p = 0,0024)` |
 | `Średni kurs czysty 30d (%)` | `100,47%` (`109`) | `100,20%` (`73`) | `0,0113` | `-0,2037 (p = 0,0065)` |
 
-![Selekcja ryzyka przez zabezpieczenia](assets/figures/fig2_collateral_selection.png)
+![Selekcja ryzyka przez zabezpieczenia](assets/figures/pl/fig2_collateral_selection.png)
 
 ### 4. Wygasanie płynności wtórnej i sztywność kursu wokół nominału
 
@@ -155,7 +180,7 @@ W próbie `276` serii z potwierdzonym statusem zabezpieczenia obligacje zabezpie
 2. **Zanik obrotu po sesji piątej:** między oknami `1-5` a `21-60` sesji średnia dzienna liczba transakcji spada z `5,371` do `1,518` na całej próbie (`Wilcoxon p = 1,69e-15`, `60,07%` spadków) i z `12,942` do `3,995` w `GPW RR` (`p = 4,77e-07`, `72,31%` spadków). Udział sesji bez żadnej transakcji w oknach `1-5 -> 61-120` rośnie z `24,8%` do `39,0%` w `GPW RR`, z `68,8%` do `80,8%` w `GPW ASO` i sięga `94,6%-95,8%` w `BS ASO`.
 3. **Brak reakcji kursu czystego `30d` na bilans:** mediana kursu w `30` dni po debiucie nie zmienia się między okresami (`100,298%` vs `100,383%`, `p = 0,215`), a regresje odchylenia od `100%` nie wykazują żadnej zmiennej o `p < 0,10` (`adjR2 <= 0,04`).
 
-![Płynność po debiucie i segmentacja Catalyst](assets/figures/fig3_liquidity_decay_and_segments.png)
+![Płynność po debiucie i segmentacja Catalyst](assets/figures/pl/fig3_liquidity_decay_and_segments.png)
 
 ### 5. Bufor kowenantów, wyłączenia definicyjne i opóźniona przecena
 
@@ -164,7 +189,7 @@ Większy zapas poniżej progu zadłużenia ogólnego wiąże się ujemnie z mar�
 - **Wyłączenia definicyjne (*carve-outs*):** wszystkie `7` przypadków ujemnego surowego zapasu `ND/KW` (`Atal`) wynika ze stosowania w kowenancie wyłączenia pożyczek podmiotów powiązanych i zobowiązań leasingowych `MSSF 16`, a wszystkie `20` przypadków dla zadłużenia ogólnego (`Cavatina Holding` `16`, `White Stone Development` `4`) wynika z wyłączenia zaliczek od nabywców mieszkań z definicji długu w warunkach emisji.
 - **Opóźniona reakcja rynku wtórnego (`Ghelamco Invest`):** wszystkie `8` serii przełamujących próg `80%` w latach `2022-2026` (`GHE0226` - `GHE1128`, minimum `51,80%`) startowało przy nominale (`100,13%` vs `100,44%`, `p = 0,2427`) przy wysokim obrocie detalicznym (`29,0` vs `14,0` aktywnych dni, `p = 0,0025`). Skonsolidowane raporty gwaranta (`Granbero Holdings Ltd.`, `n = 10`) wykazywały zapas `+29,73 p.p.` pod progiem `70%` aż do załamania cen w maju `2025` r. (`mediana 317,5 sesji po debiucie`).
 
-![Bufor kowenantów i przypadek Ghelamco Invest](assets/figures/fig4_covenant_slack_and_distress.png)
+![Bufor kowenantów i przypadek Ghelamco Invest](assets/figures/pl/fig4_covenant_slack_and_distress.png)
 
 ### 6. Ograniczenia danych
 
