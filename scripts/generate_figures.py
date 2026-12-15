@@ -667,6 +667,8 @@ def main() -> None:
         summary = json.load(f)
 
     daily_path = args.data_dir / "catalyst_corporate_daily.parquet"
+    if not daily_path.exists():
+        daily_path = args.data_dir / "catalyst.parquet"
 
     build_fig1_spread_fundamentals(df, summary, args.out_dir)
     build_fig2_collateral_selection(df, args.out_dir)
