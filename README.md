@@ -10,10 +10,12 @@ This repository started as an automated, idempotent Python ETL scraping daily se
 catalyst-gpw-etl/
 ├── assets/
 │   └── figures/
+│       ├── fig0_market_cycle_2010_2026.png
 │       ├── fig1_spread_fundamentals_regimes.png
 │       ├── fig2_collateral_selection.png
 │       ├── fig3_liquidity_decay_and_segments.png
-│       └── fig4_covenant_slack_and_distress.png
+│       ├── fig4_covenant_slack_and_distress.png
+│       └── fig5_issuer_leverage_spread_map.png
 ├── data/
 │   ├── analysis_summary.json               # Precomputed statistical and OLS results
 │   ├── developer_covenants_programs.csv    # 34 bond programs across 23 issuers
@@ -26,7 +28,7 @@ catalyst-gpw-etl/
 │   ├── merge_dataset.py                    # Joins non-GPW financials, covenants & financial slack
 │   ├── format_workbook.py                  # 8-sheet research Excel formatter
 │   ├── run_analysis.py                     # Non-parametric tests, liquidity decay & clustered OLS
-│   └── generate_figures.py                 # Reproduces the 4 PNG figures below (300 DPI)
+│   └── generate_figures.py                 # Reproduces the 6 PNG figures below (300 DPI)
 ├── .gitignore                              # Excludes heavy local DBs, Parquet files, XLSX, raw XLS/PDFs
 ├── README.md
 └── requirements.txt
@@ -49,6 +51,8 @@ The merged dataset covers `439` series (`417` denominated in `PLN`, `22` in `EUR
 | `GPW ASO` (alternative) | `266` | `60.6%` | - | `2.0` | `27.73` |
 | `BS ASO` (BondSpot ASO) | `107` | `24.4%` | - | `0.0` | `0.00` |
 
+![Market cycle and issuance 2010-2026](assets/figures/fig0_market_cycle_2010_2026.png)
+
 ### 2. Primary credit spreads price issuer fundamentals across rate regimes
 
 In issuer-clustered OLS regressions on GPW PLN issues (`max VIF <= 3.20`), larger balance sheets compress spreads while higher pre-debut net leverage (including `IFRS 16` leases) widens primary pricing. In the elevated-rate regime (`2022-2026`), the slope on `Net Debt / Equity` strengthens to `+1.627 pp` (`p = 2.73e-07`, `R2 = 0.679`) versus `+0.941 pp` (`p = 0.0586`, `R2 = 0.658`) in `2015-2021`. Extending the sample to non-listed issuers (`n = 301`, `24` clusters) confirms the direction (`ND/Equity = +1.753 pp, p = 2.19e-08`), though explanatory power drops (`R2 = 0.340`) without uniform EBITDA interest-coverage controls.
@@ -63,6 +67,10 @@ In issuer-clustered OLS regressions on GPW PLN issues (`max VIF <= 3.20`), large
 | `High-Rate Regime (2022-2026)` | `+0.4914 (p = 0.0007)` | - | - | `+0.4073 (p = 0.0266)` |
 
 ![Primary spread vs leverage and regime shift](assets/figures/fig1_spread_fundamentals_regimes.png)
+
+Across the `24` issuers with both pre-debut balance-sheet leverage and estimated primary spreads (`15` GPW-listed, `9` non-listed or delisted), issuer-level medians maintain a positive correlation (`r = +0.50, p = 0.013`): low-leverage residential leaders (`Dom Development`, `Atal`, `Archicom`) borrow below `3.1 pp` over `WIBOR 3M`, whereas higher-leverage or non-listed issuers cluster above `4.3-6.0 pp`.
+
+![Risk-pricing landscape across 24 developers](assets/figures/fig5_issuer_leverage_spread_map.png)
 
 ### 3. Collateralization exhibits adverse risk selection
 
@@ -222,7 +230,7 @@ Repozytorium powstało jako w pełni zautomatyzowany, idempotentny skrypt ETL po
 
 ### Wykresy i ograniczenia metodologiczne
 
-Wszystkie `4` wykresy publikacyjne (`300 DPI`) znajdują się w katalogu `assets/figures/` i zostały wpięte w sekcji angielskiej powyżej (`fig1` - `fig4`). Główne ograniczenia obecnego etapu to brak korekty formuły kowenantów o indywidualne wyłączenia umowne w zmiennej bufora, `104` serie bez sprawozdań przedemisjowych (`Arche`, `Developres`, `JHM Development`, `J.W. Construction` oraz starsze emisje sprzed `2016` r.), kalendarzowe przypisanie Q4 `2021` (`8` serii) do przedziału `2015-2021` oraz pominięcie `22` serii w `EUR` w regresjach spreadu `PLN`.
+Wszystkie `6` wykresów publikacyjnych (`300 DPI`) znajdują się w katalogu `assets/figures/` i zostały wpięte w sekcji angielskiej powyżej (`fig0` - `fig5`: cykl rynkowy `2010-2026`, regresje spreadu, mapa `24` emitentów, selekcja zabezpieczeń, udział sesji bez obrotu oraz bufor kowenantów i przecena `Ghelamco Invest`). Główne ograniczenia obecnego etapu to brak korekty formuły kowenantów o indywidualne wyłączenia umowne w zmiennej bufora, `104` serie bez sprawozdań przedemisjowych (`Arche`, `Developres`, `JHM Development`, `J.W. Construction` oraz starsze emisje sprzed `2016` r.), kalendarzowe przypisanie Q4 `2021` (`8` serii) do przedziału `2015-2021` oraz pominięcie `22` serii w `EUR` w regresjach spreadu `PLN`.
 
 ### Szybkie uruchomienie (DataGrip + Python)
 
