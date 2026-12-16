@@ -113,30 +113,30 @@ TEXTS = {
 
 
 def configure_style() -> None:
-    """Apply clean serif academic-journal styling."""
+    """Apply clean Calibri typography matching the article style."""
     plt.rcParams.update(
         {
             "figure.facecolor": "white",
             "axes.facecolor": "white",
             "axes.edgecolor": "#333333",
-            "axes.linewidth": 0.65,
+            "axes.linewidth": 0.7,
             "axes.grid": True,
             "axes.grid.axis": "y",
             "grid.color": C_GRID,
             "grid.linestyle": ":",
             "grid.linewidth": 0.55,
             "axes.axisbelow": True,
-            "font.family": "serif",
-            "font.serif": ["DejaVu Serif", "Times New Roman", "Georgia"],
-            "font.size": 9.2,
-            "axes.titlesize": 10.0,
-            "axes.titleweight": "normal",
-            "axes.labelsize": 9.0,
-            "xtick.labelsize": 8.2,
-            "ytick.labelsize": 8.2,
+            "font.family": "sans-serif",
+            "font.sans-serif": ["Calibri", "DejaVu Sans", "Arial"],
+            "font.size": 9.8,
+            "axes.titlesize": 10.6,
+            "axes.titleweight": "bold",
+            "axes.labelsize": 9.5,
+            "xtick.labelsize": 8.8,
+            "ytick.labelsize": 8.8,
             "xtick.direction": "out",
             "ytick.direction": "out",
-            "legend.fontsize": 8.0,
+            "legend.fontsize": 8.6,
             "legend.frameon": False,
             "savefig.dpi": 300,
             "savefig.facecolor": "white",
